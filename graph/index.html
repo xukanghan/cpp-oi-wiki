@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图论 · C++ OI Wiki</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#f7f9fc;color:#2c3e50;line-height:1.8;font-size:15px}
+a{color:#3b82f6;text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5e9f0;display:flex;align-items:center;gap:14px;padding:0 20px;height:56px;box-shadow:0 1px 6px rgba(30,60,120,.06)}
+#menuBtn{display:none;border:none;background:none;font-size:22px;cursor:pointer;color:#2c3e50}
+.logo{font-size:18px;font-weight:700;color:#1d4ed8}
+.logo:hover{text-decoration:none}
+.slogan{color:#94a3b8;font-size:13px}
+.wrap{display:flex;max-width:1200px;margin:0 auto}
+aside{width:225px;flex-shrink:0;padding:20px 10px 40px 16px;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+aside .cat{font-size:12px;color:#94a3b8;margin:14px 0 4px 10px;letter-spacing:1px}
+aside a.nl{display:block;padding:6px 12px;border-radius:8px;color:#475569;font-size:14px}
+aside a.nl:hover{background:#eef2ff;text-decoration:none}
+aside a.nl.on{background:#dbeafe;color:#1d4ed8;font-weight:700}
+main{flex:1;min-width:0;padding:26px 30px 60px}
+article{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:30px 36px 40px}
+h1{font-size:26px;margin-bottom:6px;color:#1e293b}
+h2{font-size:20px;margin:34px 0 10px;padding-left:12px;border-left:4px solid #3b82f6;color:#1e293b;scroll-margin-top:70px}
+h3{font-size:16px;margin:20px 0 8px;color:#334155}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 24px}
+li{margin:4px 0}
+code.inl{background:#eef2ff;color:#4338ca;padding:1px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.9em}
+pre{position:relative;background:#1e1e2e;color:#d4d4d4;border-radius:10px;padding:16px 18px;overflow-x:auto;font:13px/1.7 Consolas,"Courier New",monospace;margin:12px 0;tab-size:4}
+pre code{font:inherit}
+.copy{position:absolute;top:8px;right:8px;background:#3b4261;color:#cbd5e1;border:none;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;opacity:.85}
+.copy:hover{background:#4c5680}
+.tok-k{color:#c678dd}.tok-t{color:#e5c07b}.tok-s{color:#98c379}.tok-c{color:#7f848e;font-style:italic}.tok-n{color:#d19a66}.tok-p{color:#56b6c2}
+.tb{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#eef2ff;color:#1e293b}
+th,td{border:1px solid #e2e8f0;padding:7px 12px;text-align:left}
+tr:nth-child(even) td{background:#f8fafc}
+.tip,.warn{border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14px}
+.tip{background:#eff6ff;border-left:4px solid #3b82f6}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b}
+#toc{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:12px 18px;margin:16px 0;font-size:14px}
+#toc b{display:block;margin-bottom:4px;color:#64748b}
+#toc a{display:inline-block;margin:2px 14px 2px 0;color:#475569}
+.pn{display:flex;justify-content:space-between;margin-top:40px;border-top:1px solid #e5e9f0;padding-top:16px;font-size:14px}
+footer{text-align:center;color:#94a3b8;font-size:13px;padding:18px 0 30px}
+.hero{background:linear-gradient(135deg,#1d4ed8,#3b82f6 60%,#60a5fa);color:#fff;border-radius:16px;padding:38px 36px;margin-bottom:24px}
+.hero h1{color:#fff;font-size:30px}
+.hero p{opacity:.92;margin-top:8px}
+#search{width:100%;padding:12px 18px;border:2px solid #dbeafe;border-radius:12px;font-size:15px;margin:14px 0 6px;outline:none;font-family:inherit}
+#search:focus{border-color:#3b82f6}
+.catTitle{font-size:18px;margin:26px 0 10px;color:#1e293b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:16px 18px;color:#2c3e50;transition:.15s}
+.card:hover{border-color:#3b82f6;box-shadow:0 4px 14px rgba(59,130,246,.15);text-decoration:none;transform:translateY(-2px)}
+.card b{color:#1d4ed8;font-size:16px}
+.card span{display:block;color:#64748b;font-size:13px;margin-top:6px;line-height:1.6}
+.path{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:18px 22px;margin-top:14px;font-size:14px}
+.path b{color:#1d4ed8}
+#nores{display:none;color:#94a3b8;padding:20px;text-align:center}
+@media(max-width:860px){
+#menuBtn{display:block}
+aside{display:none;position:fixed;top:56px;left:0;background:#fff;z-index:40;height:calc(100vh - 56px);box-shadow:4px 0 16px rgba(0,0,0,.1);width:240px}
+aside.open{display:block}
+main{padding:16px 12px 40px}
+article{padding:20px 18px 30px}
+.slogan{display:none}
+}
+</style>
+</head>
+<body>
+<header><button id="menuBtn">☰</button><a class="logo" href="../index.html">📚 C++ OI Wiki</a><span class="slogan">康涵的算法知识库</span></header>
+<div class="wrap">
+<aside id="side"><a class="nl" href="../index.html">🏠 首页</a><div class="cat">语言基础</div><a class="nl" href="../basic/index.html">竞赛基础与模板</a><a class="nl" href="../stl/index.html">STL 标准库</a><div class="cat">基础算法</div><a class="nl" href="../sort/index.html">排序</a><a class="nl" href="../binary/index.html">二分查找与二分答案</a><a class="nl" href="../greedy/index.html">贪心</a><div class="cat">搜索</div><a class="nl" href="../dfs/index.html">DFS 与回溯</a><a class="nl" href="../bfs/index.html">BFS 广搜</a><div class="cat">动态规划</div><a class="nl" href="../dp/index.html">动态规划</a><div class="cat">数据结构</div><a class="nl" href="../ds/index.html">数据结构</a><div class="cat">图论</div><a class="nl on" href="../graph/index.html">图论</a><div class="cat">数学</div><a class="nl" href="../math/index.html">数学</a><div class="cat">字符串</div><a class="nl" href="../string/index.html">字符串</a></aside>
+<main><article>
+<h1>图论</h1>
+<div id="toc"></div>
+<p>图论四大件：存图、最短路、最小生成树、拓扑排序。n、m 分别表示点数和边数。</p><h2>图的存储</h2>
+<p><b>邻接表（vector，推荐）</b>：</p><pre><button class="copy">复制</button><code>struct edge{int to,w;};
+vector&lt;edge&gt;g[100005];
+// 加边 u-&gt;v 权 w（无向图加两条）
+g[u].push_back({v,w});
+g[v].push_back({u,w});
+// 遍历 u 的出边
+for(int i = 0; i &lt; (int)g[u].size(); i++){
+	int v=g[u][i].to,w=g[u][i].w;
+}</code></pre><p><b>链式前向星</b>（数组版，卡常时用）：</p><pre><button class="copy">复制</button><code>int head[100005],nxt[200005],to[200005],w[200005],cnt;
+void add(int u,int v,int c){
+	cnt++;to[cnt]=v;w[cnt]=c;nxt[cnt]=head[u];head[u]=cnt;
+}
+for(int i=head[u];i;i=nxt[i]){int v=to[i];}</code></pre><div class="tip">邻接矩阵 <code class="inl">g[u][v]</code> 只适合 n≤1000（Floyd 场景）；n 到 10<sup>5</sup> 必须邻接表 / 前向星。无向图边数组开 2m。</div><h2>Dijkstra（堆优化，单源最短路）</h2>
+<p>适用：<b>边权非负</b>。小根堆存 (距离,点)，每次取出未确定的最近点松弛出边，O(m log n)。</p><pre><button class="copy">复制</button><code>#include&lt;bits/stdc++.h&gt;
+using namespace std;
+struct edge{int to,w;};
+vector&lt;edge&gt;g[100005];
+long long dis[100005];
+bool vis[100005];
+int main(){
+	int n,m,s;cin&gt;&gt;n&gt;&gt;m&gt;&gt;s;
+	for(int i = 1; i &lt;= m; i++){
+		int u,v,w;cin&gt;&gt;u&gt;&gt;v&gt;&gt;w;
+		g[u].push_back({v,w});
+	}
+	memset(dis,0x3f,sizeof dis);
+	priority_queue&lt;pair&lt;long long,int&gt;,vector&lt;pair&lt;long long,int&gt;&gt;,greater&lt;pair&lt;long long,int&gt;&gt;&gt;hp;
+	dis[s]=0;hp.push({0,s});
+	while(!hp.empty()){
+		int u=hp.top().second;hp.pop();
+		if(vis[u])continue;
+		vis[u]=true;
+		for(int i = 0; i &lt; (int)g[u].size(); i++){
+			int v=g[u][i].to,w=g[u][i].w;
+			if(dis[u]+w&lt;dis[v]){dis[v]=dis[u]+w;hp.push({dis[v],v});}
+		}
+	}
+	for(int i = 1; i &lt;= n; i++)cout&lt;&lt;dis[i]&lt;&lt;&quot; &quot;;
+	return 0;
+}</code></pre><div class="warn">有负权边不能用 Dijkstra（改用 SPFA/Bellman-Ford，并警惕负环）。dis 用 long long 或确认 0x3f3f3f3f 不会在相加时溢出。</div><h2>Floyd（多源最短路）</h2>
+<p>n≤300~500 时，三重循环求任意两点最短路，O(n³)。<b>k 必须在最外层</b>：</p><pre><button class="copy">复制</button><code>for(int k = 1; k &lt;= n; k++){
+	for(int i = 1; i &lt;= n; i++){
+		for(int j = 1; j &lt;= n; j++)d[i][j]=min(d[i][j],d[i][k]+d[k][j]);
+	}
+}</code></pre><div class="tip">初始化：d[i][i]=0，有边填边权（重边取 min），其余 INF。k 在外层的含义：「只允许经过前 k 个点中转」逐步放开。</div><h2>Kruskal（最小生成树）</h2>
+<p>边按权升序排序，用<a href="../ds/index.html">并查集</a>判断两端是否已连通，不连通就选这条边。选够 n-1 条即成树，O(m log m)。</p><pre><button class="copy">复制</button><code>struct edge{int u,v,w;}e[500005];
+bool cmp(edge x,edge y){return x.w&lt;y.w;}
+int fa[100005];
+int find(int x){return fa[x]==x?x:fa[x]=find(fa[x]);}
+int main(){
+	// 读入 n,m,e[1..m] 后：
+	sort(e+1,e+m+1,cmp);
+	for(int i = 1; i &lt;= n; i++)fa[i]=i;
+	long long ans=0;int cnt=0;
+	for(int i = 1; i &lt;= m; i++){
+		int fu=find(e[i].u),fv=find(e[i].v);
+		if(fu==fv)continue;
+		fa[fu]=fv;ans+=e[i].w;cnt++;
+		if(cnt==n-1)break;
+	}
+	if(cnt==n-1)cout&lt;&lt;ans;
+	else cout&lt;&lt;&quot;orz&quot;;        // 图不连通
+	return 0;
+}</code></pre><h2>拓扑排序</h2>
+<p>有向无环图（DAG）的线性排序：课程安排、依赖关系。每次取出入度为 0 的点：</p><pre><button class="copy">复制</button><code>queue&lt;int&gt;q;
+for(int i = 1; i &lt;= n; i++)if(indeg[i]==0)q.push(i);
+int cnt=0;
+while(!q.empty()){
+	int u=q.front();q.pop();
+	order[++cnt]=u;
+	for(int i = 0; i &lt; (int)g[u].size(); i++){
+		int v=g[u][i].to;
+		indeg[v]--;
+		if(indeg[v]==0)q.push(v);
+	}
+}
+// cnt&lt;n 说明有环</code></pre><div class="tip">拓扑序上可以做 DP（DAG 最长路、方案数），这是「图上递推」的通用套路。判环：拓扑排不出全部点 ⇔ 有环。</div>
+<div class="pn"><a href="../ds/index.html">← 数据结构</a><a href="../math/index.html">数学 →</a></div>
+</article></main>
+</div>
+<footer>C++ OI Wiki · 本地知识库 · 双击任意 index.html 即可离线浏览</footer>
+<script>
+var KW='include define using namespace return if else for while do break continue switch case default struct class public private const static inline void new delete sizeof typedef template typename operator this true false nullptr unsigned signed'.split(' ');
+var TY='int long short char bool double float string vector map set queue stack pair priority_queue deque unordered_map unordered_set auto sort lower_bound upper_bound unique __gcd swap max min memset memcpy push_back pop_back push pop top front back empty size begin end clear insert erase find count substr'.split(' ');
+function hl(el){
+var src=el.textContent,out='',last=0;
+var re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^\s*#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d+(?:\.\d+)?(?:e[+-]?\d+)?[lfu]*\b)|(\b[A-Za-z_]\w*\b)/gm;
+var m;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+while((m=re.exec(src))){
+out+=esc(src.slice(last,m.index));
+var t=m[0],c='';
+if(m[1])c='tok-c';else if(m[2])c='tok-p';else if(m[3])c='tok-s';else if(m[4])c='tok-n';
+else if(KW.indexOf(t)>=0)c='tok-k';else if(TY.indexOf(t)>=0)c='tok-t';
+out+=c?'<span class="'+c+'">'+esc(t)+'</span>':esc(t);
+last=re.lastIndex;
+}
+out+=esc(src.slice(last));
+el.innerHTML=out;
+}
+document.querySelectorAll('pre code').forEach(hl);
+document.querySelectorAll('.copy').forEach(function(b){
+b.onclick=function(){
+var t=b.parentNode.querySelector('code').textContent;
+function ok(){b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1200);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb();});}else fb();
+function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}
+};
+});
+var hs=document.querySelectorAll('article h2'),toc=document.getElementById('toc');
+if(toc&&hs.length){
+var s='<b>本页目录</b>';
+hs.forEach(function(h,i){h.id='s'+i;s+='<a href="#s'+i+'">'+h.textContent+'</a>';});
+toc.innerHTML=s;
+}else if(toc){toc.style.display='none';}
+var mb=document.getElementById('menuBtn'),sd=document.getElementById('side');
+if(mb&&sd){mb.onclick=function(){sd.classList.toggle('open');};}
+var si=document.getElementById('search');
+if(si){
+si.oninput=function(){
+var q=si.value.trim().toLowerCase(),n=0;
+document.querySelectorAll('.card').forEach(function(c){
+var hit=!q||(c.dataset.kw+' '+c.textContent).toLowerCase().indexOf(q)>=0;
+c.style.display=hit?'':'none';if(hit)n++;
+});
+document.querySelectorAll('.catBlock').forEach(function(b){
+var vis=b.querySelectorAll('.card:not([style*="none"])').length;
+b.style.display=vis?'':'none';
+});
+document.getElementById('nores').style.display=n?'none':'block';
+};
+}
+</script>
+</body>
+</html>
