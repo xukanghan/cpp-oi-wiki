@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STL 标准库 · C++ OI Wiki</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#f7f9fc;color:#2c3e50;line-height:1.8;font-size:15px}
+a{color:#3b82f6;text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5e9f0;display:flex;align-items:center;gap:14px;padding:0 20px;height:56px;box-shadow:0 1px 6px rgba(30,60,120,.06)}
+#menuBtn{display:none;border:none;background:none;font-size:22px;cursor:pointer;color:#2c3e50}
+.logo{font-size:18px;font-weight:700;color:#1d4ed8}
+.logo:hover{text-decoration:none}
+.slogan{color:#94a3b8;font-size:13px}
+.wrap{display:flex;max-width:1200px;margin:0 auto}
+aside{width:225px;flex-shrink:0;padding:20px 10px 40px 16px;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+aside .cat{font-size:12px;color:#94a3b8;margin:14px 0 4px 10px;letter-spacing:1px}
+aside a.nl{display:block;padding:6px 12px;border-radius:8px;color:#475569;font-size:14px}
+aside a.nl:hover{background:#eef2ff;text-decoration:none}
+aside a.nl.on{background:#dbeafe;color:#1d4ed8;font-weight:700}
+main{flex:1;min-width:0;padding:26px 30px 60px}
+article{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:30px 36px 40px}
+h1{font-size:26px;margin-bottom:6px;color:#1e293b}
+h2{font-size:20px;margin:34px 0 10px;padding-left:12px;border-left:4px solid #3b82f6;color:#1e293b;scroll-margin-top:70px}
+h3{font-size:16px;margin:20px 0 8px;color:#334155}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 24px}
+li{margin:4px 0}
+code.inl{background:#eef2ff;color:#4338ca;padding:1px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.9em}
+pre{position:relative;background:#1e1e2e;color:#d4d4d4;border-radius:10px;padding:16px 18px;overflow-x:auto;font:13px/1.7 Consolas,"Courier New",monospace;margin:12px 0;tab-size:4}
+pre code{font:inherit}
+.copy{position:absolute;top:8px;right:8px;background:#3b4261;color:#cbd5e1;border:none;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;opacity:.85}
+.copy:hover{background:#4c5680}
+.tok-k{color:#c678dd}.tok-t{color:#e5c07b}.tok-s{color:#98c379}.tok-c{color:#7f848e;font-style:italic}.tok-n{color:#d19a66}.tok-p{color:#56b6c2}
+.tb{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#eef2ff;color:#1e293b}
+th,td{border:1px solid #e2e8f0;padding:7px 12px;text-align:left}
+tr:nth-child(even) td{background:#f8fafc}
+.tip,.warn{border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14px}
+.tip{background:#eff6ff;border-left:4px solid #3b82f6}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b}
+#toc{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:12px 18px;margin:16px 0;font-size:14px}
+#toc b{display:block;margin-bottom:4px;color:#64748b}
+#toc a{display:inline-block;margin:2px 14px 2px 0;color:#475569}
+.pn{display:flex;justify-content:space-between;margin-top:40px;border-top:1px solid #e5e9f0;padding-top:16px;font-size:14px}
+footer{text-align:center;color:#94a3b8;font-size:13px;padding:18px 0 30px}
+.hero{background:linear-gradient(135deg,#1d4ed8,#3b82f6 60%,#60a5fa);color:#fff;border-radius:16px;padding:38px 36px;margin-bottom:24px}
+.hero h1{color:#fff;font-size:30px}
+.hero p{opacity:.92;margin-top:8px}
+#search{width:100%;padding:12px 18px;border:2px solid #dbeafe;border-radius:12px;font-size:15px;margin:14px 0 6px;outline:none;font-family:inherit}
+#search:focus{border-color:#3b82f6}
+.catTitle{font-size:18px;margin:26px 0 10px;color:#1e293b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:16px 18px;color:#2c3e50;transition:.15s}
+.card:hover{border-color:#3b82f6;box-shadow:0 4px 14px rgba(59,130,246,.15);text-decoration:none;transform:translateY(-2px)}
+.card b{color:#1d4ed8;font-size:16px}
+.card span{display:block;color:#64748b;font-size:13px;margin-top:6px;line-height:1.6}
+.path{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:18px 22px;margin-top:14px;font-size:14px}
+.path b{color:#1d4ed8}
+#nores{display:none;color:#94a3b8;padding:20px;text-align:center}
+@media(max-width:860px){
+#menuBtn{display:block}
+aside{display:none;position:fixed;top:56px;left:0;background:#fff;z-index:40;height:calc(100vh - 56px);box-shadow:4px 0 16px rgba(0,0,0,.1);width:240px}
+aside.open{display:block}
+main{padding:16px 12px 40px}
+article{padding:20px 18px 30px}
+.slogan{display:none}
+}
+</style>
+</head>
+<body>
+<header><button id="menuBtn">☰</button><a class="logo" href="../index.html">📚 C++ OI Wiki</a><span class="slogan">康涵的算法知识库</span></header>
+<div class="wrap">
+<aside id="side"><a class="nl" href="../index.html">🏠 首页</a><div class="cat">语言基础</div><a class="nl" href="../basic/index.html">竞赛基础与模板</a><a class="nl on" href="../stl/index.html">STL 标准库</a><div class="cat">基础算法</div><a class="nl" href="../sort/index.html">排序</a><a class="nl" href="../binary/index.html">二分查找与二分答案</a><a class="nl" href="../greedy/index.html">贪心</a><div class="cat">搜索</div><a class="nl" href="../dfs/index.html">DFS 与回溯</a><a class="nl" href="../bfs/index.html">BFS 广搜</a><div class="cat">动态规划</div><a class="nl" href="../dp/index.html">动态规划</a><div class="cat">数据结构</div><a class="nl" href="../ds/index.html">数据结构</a><div class="cat">图论</div><a class="nl" href="../graph/index.html">图论</a><div class="cat">数学</div><a class="nl" href="../math/index.html">数学</a><div class="cat">字符串</div><a class="nl" href="../string/index.html">字符串</a></aside>
+<main><article>
+<h1>STL 标准库</h1>
+<div id="toc"></div>
+<p>STL 是 C++ 标准模板库，竞赛里 80% 的数据结构需求它都能直接满足。重点是记熟每个容器的复杂度。</p><h2>vector 变长数组</h2>
+<pre><button class="copy">复制</button><code>vector&lt;int&gt;v;
+v.push_back(x);      // 尾部插入 O(1)
+v.pop_back();        // 尾部删除
+v.size();v.empty();
+v.clear();
+v.resize(n);         // 改长度
+vector&lt;int&gt;a(n,0);   // n 个 0
+vector&lt;vector&lt;int&gt;&gt;g(n+1);  // 邻接表
+for(int i = 0; i &lt; (int)v.size(); i++)cout&lt;&lt;v[i]&lt;&lt;&quot; &quot;;</code></pre><div class="warn"><code class="inl">v.size()</code> 返回无符号数！<code class="inl">v.size()-1</code> 在空 vector 时会变成天文数字，循环条件里记得转 int。</div><h2>string 字符串</h2>
+<pre><button class="copy">复制</button><code>string s=&quot;hello&quot;;
+s+=&#x27;x&#x27;;s.push_back(&#x27;y&#x27;);
+s.size();s.substr(2,3);       // 从下标 2 取 3 个
+s.find(&quot;ll&quot;);                 // 找不到返回 string::npos
+s1+s2;                        // 拼接
+// 整行读入（含空格）
+getline(cin,s);</code></pre><h2>stack / queue / priority_queue</h2>
+<pre><button class="copy">复制</button><code>stack&lt;int&gt;st;
+st.push(x);st.top();st.pop();st.empty();
+
+queue&lt;int&gt;q;
+q.push(x);q.front();q.pop();
+
+priority_queue&lt;int&gt;heap;                          // 大根堆
+priority_queue&lt;int,vector&lt;int&gt;,greater&lt;int&gt;&gt;hp;   // 小根堆
+heap.push(x);heap.top();heap.pop();               // push/pop O(log n)</code></pre><div class="tip">栈、队列的所有操作都是 O(1)；堆只有 top 是 O(1)，push/pop 是 O(log n)。BFS 用 queue，Dijkstra 用小根堆。</div><h2>map / set</h2>
+<div class="tb"><table><thead><tr><th>容器</th><th>作用</th><th>单次操作复杂度</th></tr></thead><tbody><tr><td>set&lt;int&gt;</td><td>自动去重 + 排序的集合</td><td>O(log n)</td></tr><tr><td>map&lt;K,V&gt;</td><td>按键排序的映射（字典）</td><td>O(log n)</td></tr><tr><td>unordered_map</td><td>哈希映射，不排序</td><td>均摊 O(1)，最坏 O(n)</td></tr></tbody></table></div><pre><button class="copy">复制</button><code>set&lt;int&gt;s;
+s.insert(x);s.erase(x);
+if(s.count(x))puts(&quot;yes&quot;);
+
+map&lt;string,int&gt;mp;
+mp[&quot;apple&quot;]=3;
+if(mp.count(&quot;apple&quot;))cout&lt;&lt;mp[&quot;apple&quot;];
+for(auto it=mp.begin();it!=mp.end();it++)cout&lt;&lt;it-&gt;first&lt;&lt;&quot; &quot;&lt;&lt;it-&gt;second&lt;&lt;&quot;\n&quot;;</code></pre><div class="warn"><code class="inl">mp[key]</code> 访问不存在的键会<b>自动创建</b>一个值为 0 的元素，判断存在请用 <code class="inl">count</code> 或 <code class="inl">find</code>。</div><h2>常用算法函数</h2>
+<pre><button class="copy">复制</button><code>sort(a+1,a+n+1);                     // 升序
+sort(a+1,a+n+1,greater&lt;int&gt;());      // 降序
+// 自定义：按分数降序，分数相同按编号升序
+bool cmp(node x,node y){
+	if(x.score!=y.score)return x.score&gt;y.score;
+	return x.id&lt;y.id;
+}
+sort(p+1,p+n+1,cmp);
+
+lower_bound(a+1,a+n+1,x)-a;   // 第一个 &gt;=x 的位置
+upper_bound(a+1,a+n+1,x)-a;   // 第一个 &gt;x 的位置
+// 去重三件套（先排序）
+sort(a+1,a+n+1);
+int m=unique(a+1,a+n+1)-(a+1);
+
+__gcd(a,b);                  // 最大公约数
+swap(a,b);max(a,b);min(a,b);
+reverse(a+1,a+n+1);</code></pre><div class="tip">cmp 必须满足严格弱序：相等时返回 false。写成 <code class="inl">&lt;=</code> 会 RE，这是 sort 最经典的崩溃原因。</div><h2>pair 与结构体</h2>
+<pre><button class="copy">复制</button><code>pair&lt;int,int&gt;p=make_pair(1,2);
+p.first;p.second;
+// pair 默认先比 first 再比 second，堆里存 (距离,编号) 很方便
+priority_queue&lt;pair&lt;int,int&gt;,vector&lt;pair&lt;int,int&gt;&gt;,greater&lt;pair&lt;int,int&gt;&gt;&gt;hp;</code></pre>
+<div class="pn"><a href="../basic/index.html">← 竞赛基础与模板</a><a href="../sort/index.html">排序 →</a></div>
+</article></main>
+</div>
+<footer>C++ OI Wiki · 本地知识库 · 双击任意 index.html 即可离线浏览</footer>
+<script>
+var KW='include define using namespace return if else for while do break continue switch case default struct class public private const static inline void new delete sizeof typedef template typename operator this true false nullptr unsigned signed'.split(' ');
+var TY='int long short char bool double float string vector map set queue stack pair priority_queue deque unordered_map unordered_set auto sort lower_bound upper_bound unique __gcd swap max min memset memcpy push_back pop_back push pop top front back empty size begin end clear insert erase find count substr'.split(' ');
+function hl(el){
+var src=el.textContent,out='',last=0;
+var re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^\s*#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d+(?:\.\d+)?(?:e[+-]?\d+)?[lfu]*\b)|(\b[A-Za-z_]\w*\b)/gm;
+var m;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+while((m=re.exec(src))){
+out+=esc(src.slice(last,m.index));
+var t=m[0],c='';
+if(m[1])c='tok-c';else if(m[2])c='tok-p';else if(m[3])c='tok-s';else if(m[4])c='tok-n';
+else if(KW.indexOf(t)>=0)c='tok-k';else if(TY.indexOf(t)>=0)c='tok-t';
+out+=c?'<span class="'+c+'">'+esc(t)+'</span>':esc(t);
+last=re.lastIndex;
+}
+out+=esc(src.slice(last));
+el.innerHTML=out;
+}
+document.querySelectorAll('pre code').forEach(hl);
+document.querySelectorAll('.copy').forEach(function(b){
+b.onclick=function(){
+var t=b.parentNode.querySelector('code').textContent;
+function ok(){b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1200);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb();});}else fb();
+function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}
+};
+});
+var hs=document.querySelectorAll('article h2'),toc=document.getElementById('toc');
+if(toc&&hs.length){
+var s='<b>本页目录</b>';
+hs.forEach(function(h,i){h.id='s'+i;s+='<a href="#s'+i+'">'+h.textContent+'</a>';});
+toc.innerHTML=s;
+}else if(toc){toc.style.display='none';}
+var mb=document.getElementById('menuBtn'),sd=document.getElementById('side');
+if(mb&&sd){mb.onclick=function(){sd.classList.toggle('open');};}
+var si=document.getElementById('search');
+if(si){
+si.oninput=function(){
+var q=si.value.trim().toLowerCase(),n=0;
+document.querySelectorAll('.card').forEach(function(c){
+var hit=!q||(c.dataset.kw+' '+c.textContent).toLowerCase().indexOf(q)>=0;
+c.style.display=hit?'':'none';if(hit)n++;
+});
+document.querySelectorAll('.catBlock').forEach(function(b){
+var vis=b.querySelectorAll('.card:not([style*="none"])').length;
+b.style.display=vis?'':'none';
+});
+document.getElementById('nores').style.display=n?'none':'block';
+};
+}
+</script>
+</body>
+</html>
