@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++ OI Wiki · 康涵的算法知识库</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#f7f9fc;color:#2c3e50;line-height:1.8;font-size:15px}
+a{color:#3b82f6;text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5e9f0;display:flex;align-items:center;gap:14px;padding:0 20px;height:56px;box-shadow:0 1px 6px rgba(30,60,120,.06)}
+#menuBtn{display:none;border:none;background:none;font-size:22px;cursor:pointer;color:#2c3e50}
+.logo{font-size:18px;font-weight:700;color:#1d4ed8}
+.logo:hover{text-decoration:none}
+.slogan{color:#94a3b8;font-size:13px}
+.wrap{display:flex;max-width:1200px;margin:0 auto}
+aside{width:225px;flex-shrink:0;padding:20px 10px 40px 16px;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+aside .cat{font-size:12px;color:#94a3b8;margin:14px 0 4px 10px;letter-spacing:1px}
+aside a.nl{display:block;padding:6px 12px;border-radius:8px;color:#475569;font-size:14px}
+aside a.nl:hover{background:#eef2ff;text-decoration:none}
+aside a.nl.on{background:#dbeafe;color:#1d4ed8;font-weight:700}
+main{flex:1;min-width:0;padding:26px 30px 60px}
+article{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:30px 36px 40px}
+h1{font-size:26px;margin-bottom:6px;color:#1e293b}
+h2{font-size:20px;margin:34px 0 10px;padding-left:12px;border-left:4px solid #3b82f6;color:#1e293b;scroll-margin-top:70px}
+h3{font-size:16px;margin:20px 0 8px;color:#334155}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 24px}
+li{margin:4px 0}
+code.inl{background:#eef2ff;color:#4338ca;padding:1px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.9em}
+pre{position:relative;background:#1e1e2e;color:#d4d4d4;border-radius:10px;padding:16px 18px;overflow-x:auto;font:13px/1.7 Consolas,"Courier New",monospace;margin:12px 0;tab-size:4}
+pre code{font:inherit}
+.copy{position:absolute;top:8px;right:8px;background:#3b4261;color:#cbd5e1;border:none;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;opacity:.85}
+.copy:hover{background:#4c5680}
+.tok-k{color:#c678dd}.tok-t{color:#e5c07b}.tok-s{color:#98c379}.tok-c{color:#7f848e;font-style:italic}.tok-n{color:#d19a66}.tok-p{color:#56b6c2}
+.tb{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#eef2ff;color:#1e293b}
+th,td{border:1px solid #e2e8f0;padding:7px 12px;text-align:left}
+tr:nth-child(even) td{background:#f8fafc}
+.tip,.warn{border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14px}
+.tip{background:#eff6ff;border-left:4px solid #3b82f6}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b}
+#toc{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:12px 18px;margin:16px 0;font-size:14px}
+#toc b{display:block;margin-bottom:4px;color:#64748b}
+#toc a{display:inline-block;margin:2px 14px 2px 0;color:#475569}
+.pn{display:flex;justify-content:space-between;margin-top:40px;border-top:1px solid #e5e9f0;padding-top:16px;font-size:14px}
+footer{text-align:center;color:#94a3b8;font-size:13px;padding:18px 0 30px}
+.hero{background:linear-gradient(135deg,#1d4ed8,#3b82f6 60%,#60a5fa);color:#fff;border-radius:16px;padding:38px 36px;margin-bottom:24px}
+.hero h1{color:#fff;font-size:30px}
+.hero p{opacity:.92;margin-top:8px}
+#search{width:100%;padding:12px 18px;border:2px solid #dbeafe;border-radius:12px;font-size:15px;margin:14px 0 6px;outline:none;font-family:inherit}
+#search:focus{border-color:#3b82f6}
+.catTitle{font-size:18px;margin:26px 0 10px;color:#1e293b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:16px 18px;color:#2c3e50;transition:.15s}
+.card:hover{border-color:#3b82f6;box-shadow:0 4px 14px rgba(59,130,246,.15);text-decoration:none;transform:translateY(-2px)}
+.card b{color:#1d4ed8;font-size:16px}
+.card span{display:block;color:#64748b;font-size:13px;margin-top:6px;line-height:1.6}
+.path{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:18px 22px;margin-top:14px;font-size:14px}
+.path b{color:#1d4ed8}
+#nores{display:none;color:#94a3b8;padding:20px;text-align:center}
+@media(max-width:860px){
+#menuBtn{display:block}
+aside{display:none;position:fixed;top:56px;left:0;background:#fff;z-index:40;height:calc(100vh - 56px);box-shadow:4px 0 16px rgba(0,0,0,.1);width:240px}
+aside.open{display:block}
+main{padding:16px 12px 40px}
+article{padding:20px 18px 30px}
+.slogan{display:none}
+}
+</style>
+</head>
+<body>
+<header><button id="menuBtn">☰</button><a class="logo" href="index.html">📚 C++ OI Wiki</a><span class="slogan">康涵的算法知识库</span></header>
+<div class="wrap">
+<aside id="side"><a class="nl on" href="index.html">🏠 首页</a><div class="cat">语言基础</div><a class="nl" href="basic/index.html">竞赛基础与模板</a><a class="nl" href="stl/index.html">STL 标准库</a><div class="cat">基础算法</div><a class="nl" href="sort/index.html">排序</a><a class="nl" href="binary/index.html">二分查找与二分答案</a><a class="nl" href="greedy/index.html">贪心</a><div class="cat">搜索</div><a class="nl" href="dfs/index.html">DFS 与回溯</a><a class="nl" href="bfs/index.html">BFS 广搜</a><div class="cat">动态规划</div><a class="nl" href="dp/index.html">动态规划</a><div class="cat">数据结构</div><a class="nl" href="ds/index.html">数据结构</a><div class="cat">图论</div><a class="nl" href="graph/index.html">图论</a><div class="cat">数学</div><a class="nl" href="math/index.html">数学</a><div class="cat">字符串</div><a class="nl" href="string/index.html">字符串</a></aside>
+<main>
+<div class="hero">
+<h1>C++ OI Wiki</h1>
+<p>仿 OI Wiki 的本地算法知识库：12 个板块，覆盖 GESP / CSP / NOIP 常用知识点。全部页面离线可用，代码一键复制。</p>
+</div>
+<input id="search" placeholder="🔍 搜索知识点，如：背包 / 二分 / 并查集 / dijkstra …">
+<div id="nores">没有找到相关板块，换个关键词试试～</div>
+<div class="catBlock"><h2 class="catTitle">语言基础</h2><div class="grid"><a class="card" data-kw="快读 读入优化 long long int 复杂度 编译 O2 memset 数据类型 模板 getchar" href="basic/index.html"><b>竞赛基础与模板</b><span>程序结构、数据类型、快读模板、复杂度分析与常见坑。</span></a><a class="card" data-kw="vector string stack queue priority_queue map set pair sort lower_bound unique __gcd 容器" href="stl/index.html"><b>STL 标准库</b><span>vector、string、stack、queue、map、set 与常用算法函数。</span></a></div></div><div class="catBlock"><h2 class="catTitle">基础算法</h2><div class="grid"><a class="card" data-kw="冒泡 归并 快速排序 计数排序 sort cmp 逆序对 稳定性" href="sort/index.html"><b>排序</b><span>冒泡、归并、快排、计数排序，sort 自定义比较与逆序对。</span></a><a class="card" data-kw="二分 二分答案 lower_bound upper_bound 单调性 砍树 实数二分" href="binary/index.html"><b>二分查找与二分答案</b><span>整数二分两套模板、手写 lower/upper_bound、二分答案经典题。</span></a><a class="card" data-kw="贪心 区间调度 区间合并 哈夫曼 交换论证 排序贪心" href="greedy/index.html"><b>贪心</b><span>区间调度、区间合并、哈夫曼树与贪心证明思路。</span></a></div></div><div class="catBlock"><h2 class="catTitle">搜索</h2><div class="grid"><a class="card" data-kw="dfs 深搜 回溯 全排列 N皇后 迷宫 剪枝 记忆化 vis" href="dfs/index.html"><b>DFS 与回溯</b><span>深度优先搜索框架、全排列、N 皇后、迷宫方案数与剪枝。</span></a><a class="card" data-kw="bfs 广搜 最短路 迷宫 队列 多源 层序 dx dy" href="bfs/index.html"><b>BFS 广搜</b><span>队列框架、迷宫最短路、多源 BFS，与 DFS 的对比。</span></a></div></div><div class="catBlock"><h2 class="catTitle">动态规划</h2><div class="grid"><a class="card" data-kw="dp 动态规划 背包 01背包 完全背包 多重背包 LIS LCS 区间dp 石子合并 数字三角形 最长上升子序列" href="dp/index.html"><b>动态规划</b><span>数字三角形、背包全家桶、LIS、LCS、区间 DP 石子合并。</span></a></div></div><div class="catBlock"><h2 class="catTitle">数据结构</h2><div class="grid"><a class="card" data-kw="栈 括号匹配 单调栈 单调队列 滑动窗口 并查集 树状数组 线段树 lowbit 路径压缩" href="ds/index.html"><b>数据结构</b><span>栈、单调栈、单调队列、并查集、树状数组、线段树。</span></a></div></div><div class="catBlock"><h2 class="catTitle">图论</h2><div class="grid"><a class="card" data-kw="图论 邻接表 链式前向星 dijkstra 最短路 floyd kruskal 最小生成树 拓扑排序 堆优化" href="graph/index.html"><b>图论</b><span>图的存储、Dijkstra、Floyd、Kruskal 最小生成树、拓扑排序。</span></a></div></div><div class="catBlock"><h2 class="catTitle">数学</h2><div class="grid"><a class="card" data-kw="gcd lcm 素数 质数 筛法 埃氏筛 线性筛 欧拉筛 快速幂 取模 组合数 杨辉三角 逆元 费马小定理" href="math/index.html"><b>数学</b><span>gcd、素数筛、快速幂、取模运算、组合数与逆元。</span></a></div></div><div class="catBlock"><h2 class="catTitle">字符串</h2><div class="grid"><a class="card" data-kw="字符串 kmp next 前缀函数 哈希 hash 进制 模数 子串匹配" href="string/index.html"><b>字符串</b><span>string 常用操作、KMP 前缀函数、字符串哈希。</span></a></div></div>
+<h2 class="catTitle">🗺️ 推荐学习路线</h2>
+<div class="path">
+<p><b>第一阶段</b>：<a href="basic/index.html">竞赛基础与模板</a> → <a href="stl/index.html">STL</a>，把快读、long long、容器用法练熟。</p>
+<p><b>第二阶段</b>：<a href="sort/index.html">排序</a> → <a href="binary/index.html">二分</a> → <a href="greedy/index.html">贪心</a>，基础算法三板斧。</p>
+<p><b>第三阶段</b>：<a href="dfs/index.html">DFS</a> → <a href="bfs/index.html">BFS</a> → <a href="dp/index.html">动态规划</a>，搜索与递推是 NOIP 的核心。</p>
+<p><b>第四阶段</b>：<a href="ds/index.html">数据结构</a> / <a href="graph/index.html">图论</a> / <a href="math/index.html">数学</a> / <a href="string/index.html">字符串</a>，按题目需求逐个突破。</p>
+</div>
+</main>
+</div>
+<footer>C++ OI Wiki · 本地知识库 · 双击任意 index.html 即可离线浏览</footer>
+<script>
+var KW='include define using namespace return if else for while do break continue switch case default struct class public private const static inline void new delete sizeof typedef template typename operator this true false nullptr unsigned signed'.split(' ');
+var TY='int long short char bool double float string vector map set queue stack pair priority_queue deque unordered_map unordered_set auto sort lower_bound upper_bound unique __gcd swap max min memset memcpy push_back pop_back push pop top front back empty size begin end clear insert erase find count substr'.split(' ');
+function hl(el){
+var src=el.textContent,out='',last=0;
+var re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^\s*#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d+(?:\.\d+)?(?:e[+-]?\d+)?[lfu]*\b)|(\b[A-Za-z_]\w*\b)/gm;
+var m;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+while((m=re.exec(src))){
+out+=esc(src.slice(last,m.index));
+var t=m[0],c='';
+if(m[1])c='tok-c';else if(m[2])c='tok-p';else if(m[3])c='tok-s';else if(m[4])c='tok-n';
+else if(KW.indexOf(t)>=0)c='tok-k';else if(TY.indexOf(t)>=0)c='tok-t';
+out+=c?'<span class="'+c+'">'+esc(t)+'</span>':esc(t);
+last=re.lastIndex;
+}
+out+=esc(src.slice(last));
+el.innerHTML=out;
+}
+document.querySelectorAll('pre code').forEach(hl);
+document.querySelectorAll('.copy').forEach(function(b){
+b.onclick=function(){
+var t=b.parentNode.querySelector('code').textContent;
+function ok(){b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1200);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb();});}else fb();
+function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}
+};
+});
+var hs=document.querySelectorAll('article h2'),toc=document.getElementById('toc');
+if(toc&&hs.length){
+var s='<b>本页目录</b>';
+hs.forEach(function(h,i){h.id='s'+i;s+='<a href="#s'+i+'">'+h.textContent+'</a>';});
+toc.innerHTML=s;
+}else if(toc){toc.style.display='none';}
+var mb=document.getElementById('menuBtn'),sd=document.getElementById('side');
+if(mb&&sd){mb.onclick=function(){sd.classList.toggle('open');};}
+var si=document.getElementById('search');
+if(si){
+si.oninput=function(){
+var q=si.value.trim().toLowerCase(),n=0;
+document.querySelectorAll('.card').forEach(function(c){
+var hit=!q||(c.dataset.kw+' '+c.textContent).toLowerCase().indexOf(q)>=0;
+c.style.display=hit?'':'none';if(hit)n++;
+});
+document.querySelectorAll('.catBlock').forEach(function(b){
+var vis=b.querySelectorAll('.card:not([style*="none"])').length;
+b.style.display=vis?'':'none';
+});
+document.getElementById('nores').style.display=n?'none':'block';
+};
+}
+</script>
+</body>
+</html>
