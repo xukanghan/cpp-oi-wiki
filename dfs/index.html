@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DFS 与回溯 · C++ OI Wiki</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#f7f9fc;color:#2c3e50;line-height:1.8;font-size:15px}
+a{color:#3b82f6;text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5e9f0;display:flex;align-items:center;gap:14px;padding:0 20px;height:56px;box-shadow:0 1px 6px rgba(30,60,120,.06)}
+#menuBtn{display:none;border:none;background:none;font-size:22px;cursor:pointer;color:#2c3e50}
+.logo{font-size:18px;font-weight:700;color:#1d4ed8}
+.logo:hover{text-decoration:none}
+.slogan{color:#94a3b8;font-size:13px}
+.wrap{display:flex;max-width:1200px;margin:0 auto}
+aside{width:225px;flex-shrink:0;padding:20px 10px 40px 16px;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+aside .cat{font-size:12px;color:#94a3b8;margin:14px 0 4px 10px;letter-spacing:1px}
+aside a.nl{display:block;padding:6px 12px;border-radius:8px;color:#475569;font-size:14px}
+aside a.nl:hover{background:#eef2ff;text-decoration:none}
+aside a.nl.on{background:#dbeafe;color:#1d4ed8;font-weight:700}
+main{flex:1;min-width:0;padding:26px 30px 60px}
+article{background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:30px 36px 40px}
+h1{font-size:26px;margin-bottom:6px;color:#1e293b}
+h2{font-size:20px;margin:34px 0 10px;padding-left:12px;border-left:4px solid #3b82f6;color:#1e293b;scroll-margin-top:70px}
+h3{font-size:16px;margin:20px 0 8px;color:#334155}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 24px}
+li{margin:4px 0}
+code.inl{background:#eef2ff;color:#4338ca;padding:1px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.9em}
+pre{position:relative;background:#1e1e2e;color:#d4d4d4;border-radius:10px;padding:16px 18px;overflow-x:auto;font:13px/1.7 Consolas,"Courier New",monospace;margin:12px 0;tab-size:4}
+pre code{font:inherit}
+.copy{position:absolute;top:8px;right:8px;background:#3b4261;color:#cbd5e1;border:none;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;opacity:.85}
+.copy:hover{background:#4c5680}
+.tok-k{color:#c678dd}.tok-t{color:#e5c07b}.tok-s{color:#98c379}.tok-c{color:#7f848e;font-style:italic}.tok-n{color:#d19a66}.tok-p{color:#56b6c2}
+.tb{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#eef2ff;color:#1e293b}
+th,td{border:1px solid #e2e8f0;padding:7px 12px;text-align:left}
+tr:nth-child(even) td{background:#f8fafc}
+.tip,.warn{border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14px}
+.tip{background:#eff6ff;border-left:4px solid #3b82f6}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b}
+#toc{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:12px 18px;margin:16px 0;font-size:14px}
+#toc b{display:block;margin-bottom:4px;color:#64748b}
+#toc a{display:inline-block;margin:2px 14px 2px 0;color:#475569}
+.pn{display:flex;justify-content:space-between;margin-top:40px;border-top:1px solid #e5e9f0;padding-top:16px;font-size:14px}
+footer{text-align:center;color:#94a3b8;font-size:13px;padding:18px 0 30px}
+.hero{background:linear-gradient(135deg,#1d4ed8,#3b82f6 60%,#60a5fa);color:#fff;border-radius:16px;padding:38px 36px;margin-bottom:24px}
+.hero h1{color:#fff;font-size:30px}
+.hero p{opacity:.92;margin-top:8px}
+#search{width:100%;padding:12px 18px;border:2px solid #dbeafe;border-radius:12px;font-size:15px;margin:14px 0 6px;outline:none;font-family:inherit}
+#search:focus{border-color:#3b82f6}
+.catTitle{font-size:18px;margin:26px 0 10px;color:#1e293b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:16px 18px;color:#2c3e50;transition:.15s}
+.card:hover{border-color:#3b82f6;box-shadow:0 4px 14px rgba(59,130,246,.15);text-decoration:none;transform:translateY(-2px)}
+.card b{color:#1d4ed8;font-size:16px}
+.card span{display:block;color:#64748b;font-size:13px;margin-top:6px;line-height:1.6}
+.path{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:18px 22px;margin-top:14px;font-size:14px}
+.path b{color:#1d4ed8}
+#nores{display:none;color:#94a3b8;padding:20px;text-align:center}
+@media(max-width:860px){
+#menuBtn{display:block}
+aside{display:none;position:fixed;top:56px;left:0;background:#fff;z-index:40;height:calc(100vh - 56px);box-shadow:4px 0 16px rgba(0,0,0,.1);width:240px}
+aside.open{display:block}
+main{padding:16px 12px 40px}
+article{padding:20px 18px 30px}
+.slogan{display:none}
+}
+</style>
+</head>
+<body>
+<header><button id="menuBtn">☰</button><a class="logo" href="../index.html">📚 C++ OI Wiki</a><span class="slogan">康涵的算法知识库</span></header>
+<div class="wrap">
+<aside id="side"><a class="nl" href="../index.html">🏠 首页</a><div class="cat">语言基础</div><a class="nl" href="../basic/index.html">竞赛基础与模板</a><a class="nl" href="../stl/index.html">STL 标准库</a><div class="cat">基础算法</div><a class="nl" href="../sort/index.html">排序</a><a class="nl" href="../binary/index.html">二分查找与二分答案</a><a class="nl" href="../greedy/index.html">贪心</a><div class="cat">搜索</div><a class="nl on" href="../dfs/index.html">DFS 与回溯</a><a class="nl" href="../bfs/index.html">BFS 广搜</a><div class="cat">动态规划</div><a class="nl" href="../dp/index.html">动态规划</a><div class="cat">数据结构</div><a class="nl" href="../ds/index.html">数据结构</a><div class="cat">图论</div><a class="nl" href="../graph/index.html">图论</a><div class="cat">数学</div><a class="nl" href="../math/index.html">数学</a><div class="cat">字符串</div><a class="nl" href="../string/index.html">字符串</a></aside>
+<main><article>
+<h1>DFS 与回溯</h1>
+<div id="toc"></div>
+<p>DFS（深度优先搜索）：一条路走到黑，走不动就回退（回溯）。适合求<b>方案数、所有方案、连通性</b>；指数级复杂度，只用于小规模或配合剪枝。</p><h2>基本框架</h2>
+<pre><button class="copy">复制</button><code>void dfs(int step){
+	if(到达边界){
+		记录答案;
+		return;
+	}
+	for(每一种选择){
+		if(不合法)continue;
+		做选择、打标记;
+		dfs(step+1);
+		撤销选择、清标记;   // 回溯：恢复现场
+	}
+}</code></pre><div class="warn">回溯的精髓是「恢复现场」：递归回来后，vis、路径、计数器都要还原成进入前的样子，否则会漏解或多解。</div><h2>全排列（枚举所有方案）</h2>
+<pre><button class="copy">复制</button><code>int n,a[15];
+bool vis[15];
+void dfs(int step){
+	if(step&gt;n){
+		for(int i = 1; i &lt;= n; i++)cout&lt;&lt;a[i]&lt;&lt;&quot; &quot;;
+		cout&lt;&lt;&quot;\n&quot;;
+		return;
+	}
+	for(int i = 1; i &lt;= n; i++){
+		if(vis[i])continue;
+		vis[i]=true;a[step]=i;
+		dfs(step+1);
+		vis[i]=false;
+	}
+}
+int main(){
+	cin&gt;&gt;n;
+	dfs(1);
+	return 0;
+}</code></pre><div class="tip">复杂度 O(n×n!)，n≤9 左右能过。STL 的 <code class="inl">next_permutation(a+1,a+n+1)</code> 也能生成全排列（需先升序排好）。</div><h2>N 皇后</h2>
+<p>逐行放皇后，用三个标记数组挡住同列、两条对角线：</p><pre><button class="copy">复制</button><code>int n,ans;
+bool col[20],d1[40],d2[40];   // d1: 行+列  d2: 行-列+n
+void dfs(int r){
+	if(r&gt;n){ans++;return;}
+	for(int c = 1; c &lt;= n; c++){
+		if(col[c]||d1[r+c]||d2[r-c+n])continue;
+		col[c]=d1[r+c]=d2[r-c+n]=true;
+		dfs(r+1);
+		col[c]=d1[r+c]=d2[r-c+n]=false;
+	}
+}</code></pre><div class="tip">对角线编号技巧：同一条「╲」上 行+列 相同，同一条「╱」上 行-列 相同（加 n 防负下标）。</div><h2>迷宫方案数</h2>
+<pre><button class="copy">复制</button><code>int n,m,sx,sy,tx,ty,ans;
+int g[10][10];
+bool vis[10][10];
+int dx[4]={0,0,1,-1},dy[4]={1,-1,0,0};
+void dfs(int x,int y){
+	if(x==tx&amp;&amp;y==ty){ans++;return;}
+	for(int k = 0; k &lt; 4; k++){
+		int nx=x+dx[k],ny=y+dy[k];
+		if(nx&lt;1||nx&gt;n||ny&lt;1||ny&gt;m)continue;
+		if(g[nx][ny]||vis[nx][ny])continue;
+		vis[nx][ny]=true;
+		dfs(nx,ny);
+		vis[nx][ny]=false;   // 求方案数要还原；只判断能否到达则不用
+	}
+}
+// 调用前：vis[sx][sy]=true; dfs(sx,sy);</code></pre><h2>剪枝与记忆化</h2>
+<ul><li><b>可行性剪枝</b>：当前状态已经不可能合法，立刻 return（如 N 皇后的冲突检查）。</li><li><b>最优性剪枝</b>：当前代价已经 ≥ 已知最优答案，立刻 return。</li><li><b>顺序剪枝</b>：组合枚举时规定「只能往后选」，避免同一集合的不同排列重复统计。</li><li><b>记忆化</b>：同样的参数第二次进来直接返回缓存值 —— 这就是通往 <a href="../dp/index.html">动态规划</a> 的大门。</li></ul><pre><button class="copy">复制</button><code>int f[1005][1005];   // -1 表示没算过
+int dfs(int i,int j){
+	if(f[i][j]!=-1)return f[i][j];
+	// ... 计算 f[i][j]
+	return f[i][j];
+}</code></pre>
+<div class="pn"><a href="../greedy/index.html">← 贪心</a><a href="../bfs/index.html">BFS 广搜 →</a></div>
+</article></main>
+</div>
+<footer>C++ OI Wiki · 本地知识库 · 双击任意 index.html 即可离线浏览</footer>
+<script>
+var KW='include define using namespace return if else for while do break continue switch case default struct class public private const static inline void new delete sizeof typedef template typename operator this true false nullptr unsigned signed'.split(' ');
+var TY='int long short char bool double float string vector map set queue stack pair priority_queue deque unordered_map unordered_set auto sort lower_bound upper_bound unique __gcd swap max min memset memcpy push_back pop_back push pop top front back empty size begin end clear insert erase find count substr'.split(' ');
+function hl(el){
+var src=el.textContent,out='',last=0;
+var re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^\s*#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d+(?:\.\d+)?(?:e[+-]?\d+)?[lfu]*\b)|(\b[A-Za-z_]\w*\b)/gm;
+var m;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+while((m=re.exec(src))){
+out+=esc(src.slice(last,m.index));
+var t=m[0],c='';
+if(m[1])c='tok-c';else if(m[2])c='tok-p';else if(m[3])c='tok-s';else if(m[4])c='tok-n';
+else if(KW.indexOf(t)>=0)c='tok-k';else if(TY.indexOf(t)>=0)c='tok-t';
+out+=c?'<span class="'+c+'">'+esc(t)+'</span>':esc(t);
+last=re.lastIndex;
+}
+out+=esc(src.slice(last));
+el.innerHTML=out;
+}
+document.querySelectorAll('pre code').forEach(hl);
+document.querySelectorAll('.copy').forEach(function(b){
+b.onclick=function(){
+var t=b.parentNode.querySelector('code').textContent;
+function ok(){b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1200);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb();});}else fb();
+function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}
+};
+});
+var hs=document.querySelectorAll('article h2'),toc=document.getElementById('toc');
+if(toc&&hs.length){
+var s='<b>本页目录</b>';
+hs.forEach(function(h,i){h.id='s'+i;s+='<a href="#s'+i+'">'+h.textContent+'</a>';});
+toc.innerHTML=s;
+}else if(toc){toc.style.display='none';}
+var mb=document.getElementById('menuBtn'),sd=document.getElementById('side');
+if(mb&&sd){mb.onclick=function(){sd.classList.toggle('open');};}
+var si=document.getElementById('search');
+if(si){
+si.oninput=function(){
+var q=si.value.trim().toLowerCase(),n=0;
+document.querySelectorAll('.card').forEach(function(c){
+var hit=!q||(c.dataset.kw+' '+c.textContent).toLowerCase().indexOf(q)>=0;
+c.style.display=hit?'':'none';if(hit)n++;
+});
+document.querySelectorAll('.catBlock').forEach(function(b){
+var vis=b.querySelectorAll('.card:not([style*="none"])').length;
+b.style.display=vis?'':'none';
+});
+document.getElementById('nores').style.display=n?'none':'block';
+};
+}
+</script>
+</body>
+</html>
